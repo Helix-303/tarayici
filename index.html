@@ -65,18 +65,16 @@
         }
         .bg-effect.active { opacity: 1; }
         .bg-shape {
-            position: absolute; border-radius: 50%;
-            filter: blur(100px); opacity: 0.3;
+            position: absolute; border-radius: 50%; opacity: 0.3;
             animation: float 20s infinite alternate ease-in-out;
+            display: flex; align-items: center; justify-content: center;
+            user-select: none;
         }
-        .shape1 { width: 350px; height: 350px; background: var(--accent1); top: 5%; left: 15%; animation-delay: 0s; }
-        .shape2 { width: 450px; height: 450px; background: var(--accent2); bottom: 10%; right: 10%; animation-delay: -5s; }
-        .shape3 { width: 300px; height: 300px; background: var(--accent3); top: 50%; left: 60%; animation-delay: -10s; }
 
         @keyframes float {
-            0% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(30px, 50px) scale(1.1); }
-            100% { transform: translate(-20px, 30px) scale(0.9); }
+            0% { transform: translate(0, 0) scale(1) rotate(0deg); }
+            50% { transform: translate(30px, 50px) scale(1.1) rotate(10deg); }
+            100% { transform: translate(-20px, 30px) scale(0.9) rotate(-10deg); }
         }
 
         ::-webkit-scrollbar { width: 8px; }
@@ -85,390 +83,124 @@
         ::-webkit-scrollbar-thumb:hover { background: var(--primary); }
 
         .top-bar {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            display: flex;
-            gap: 15px;
-            z-index: 100;
+            position: absolute; top: 20px; right: 20px; display: flex; gap: 15px; z-index: 100;
         }
 
         .icon-btn {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text);
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            box-shadow: 0 4px 6px var(--shadow);
+            background: var(--surface); border: 1px solid var(--border); color: var(--text);
+            width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; cursor: pointer; box-shadow: 0 4px 6px var(--shadow);
             transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
-
-        .icon-btn:hover {
-            background: var(--hover);
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 7px 14px var(--shadow);
-        }
-
+        .icon-btn:hover { background: var(--hover); transform: translateY(-3px) scale(1.05); box-shadow: 0 7px 14px var(--shadow); }
         .icon-btn:active { transform: translateY(0) scale(0.95); }
 
-        .main-container {
-            width: 100%;
-            max-width: 800px;
-            padding: 0 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            z-index: 10;
-        }
+        .main-container { width: 100%; max-width: 800px; padding: 0 20px; display: flex; flex-direction: column; align-items: center; z-index: 10; }
 
-        .logo-area {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            margin-bottom: 30px;
-            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-
-        .logo-area.zoom-in {
-            transform: scale(1.1);
-        }
-
-        .logo-main {
-            font-size: 4rem;
-            font-weight: 600;
-            letter-spacing: 2px;
-            line-height: 1;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-
-        .logo-sub {
-            font-size: 1rem;
-            font-weight: 300;
-            letter-spacing: 1.5px;
-            opacity: 0.7;
-            margin-top: 5px;
-            transition: all 0.3s ease;
-        }
+        .logo-area { display: flex; flex-direction: column; align-items: center; margin-bottom: 30px; transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); }
+        .logo-area.zoom-in { transform: scale(1.1); }
+        .logo-main { font-size: 4rem; font-weight: 600; letter-spacing: 2px; line-height: 1; transition: all 0.3s ease; display: flex; align-items: center; gap: 15px; }
+        .logo-sub { font-size: 1rem; font-weight: 300; letter-spacing: 1.5px; opacity: 0.7; margin-top: 5px; transition: all 0.3s ease; }
 
         .search-wrapper {
-            width: 100%;
-            position: relative;
-            background: var(--glass);
-            backdrop-filter: blur(15px);
-            -webkit-backdrop-filter: blur(15px);
-            border: 1px solid var(--glass-border);
-            border-radius: 24px;
-            box-shadow: 0 10px 30px var(--shadow);
-            padding: 5px;
-            display: flex;
-            flex-direction: column;
-            transition: box-shadow 0.3s ease, transform 0.3s ease;
+            width: 100%; position: relative; background: var(--glass); backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border); border-radius: 24px; box-shadow: 0 10px 30px var(--shadow); padding: 5px;
+            display: flex; flex-direction: column; transition: box-shadow 0.3s ease, transform 0.3s ease;
         }
-        
-        .search-wrapper:focus-within {
-            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
-            transform: translateY(-2px);
-        }
-        [data-theme="dark"] .search-wrapper:focus-within {
-            box-shadow: 0 15px 40px rgba(0,0,0,0.5);
-        }
+        .search-wrapper:focus-within { box-shadow: 0 15px 40px rgba(0,0,0,0.1); transform: translateY(-2px); }
+        [data-theme="dark"] .search-wrapper:focus-within { box-shadow: 0 15px 40px rgba(0,0,0,0.5); }
 
-        .mode-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 10px;
-            padding: 10px;
-            border-bottom: 1px solid var(--border);
-            flex-wrap: wrap;
-        }
-
-        .mode-tab {
-            padding: 8px 16px;
-            border-radius: 16px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 600;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            position: relative;
-            transition: all 0.2s ease;
-        }
-        
+        .mode-tabs { display: flex; justify-content: center; gap: 10px; padding: 10px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+        .mode-tab { padding: 8px 16px; border-radius: 16px; cursor: pointer; font-size: 0.9rem; font-weight: 600; color: var(--primary); display: flex; align-items: center; gap: 8px; position: relative; transition: all 0.2s ease; }
         .mode-tab:hover { background: var(--hover); color: var(--text); }
+        .mode-tab.active { background: var(--text); color: var(--bg); }
 
-        .mode-tab.active {
-            background: var(--text);
-            color: var(--bg);
-        }
-
-        /* Dropdown Menu */
         .dropdown-menu {
             position: absolute; top: 120%; left: 50%; transform: translateX(-50%) translateY(15px);
-            background: var(--surface); border: 1px solid var(--border);
-            border-radius: 12px; box-shadow: 0 10px 30px var(--shadow);
-            display: flex; flex-direction: column; gap: 5px; padding: 10px;
-            opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 200; min-width: 160px;
+            background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+            box-shadow: 0 10px 30px var(--shadow); display: flex; flex-direction: column; gap: 5px;
+            padding: 10px; opacity: 0; visibility: hidden; transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 200; min-width: 200px;
         }
-        .mode-tab:hover .dropdown-menu {
-            opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
-        }
-        .dropdown-item {
-            padding: 10px 15px; border-radius: 8px; cursor: pointer;
-            display: flex; align-items: center; gap: 10px; color: var(--text);
-            font-weight: 500; font-size: 0.9rem; transition: all 0.2s;
-        }
+        .mode-tab:hover .dropdown-menu { opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0); }
+        .dropdown-item { padding: 10px 15px; border-radius: 8px; cursor: pointer; display: flex; align-items: center; gap: 10px; color: var(--text); font-weight: 500; font-size: 0.9rem; transition: all 0.2s; }
         .dropdown-item:hover { background: var(--hover); transform: translateX(5px); }
 
-        .input-area {
-            display: flex;
-            align-items: center;
-            padding: 10px 20px;
-            width: 100%;
-        }
-
-        #engine-selector {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            color: var(--text);
-            border-radius: 8px;
-            padding: 5px;
-            font-weight: 600;
-            outline: none;
-            cursor: pointer;
-            margin-right: 15px;
-            font-size: 0.9rem;
-            transition: all 0.2s ease;
-        }
-        
+        .input-area { display: flex; align-items: center; padding: 10px 20px; width: 100%; }
+        #engine-selector { background: var(--surface); border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 5px; font-weight: 600; outline: none; cursor: pointer; margin-right: 15px; font-size: 0.9rem; transition: all 0.2s ease; }
         #engine-selector:hover:not(:disabled) { border-color: var(--text); }
-        
-        #engine-selector option {
-            background: var(--surface);
-            color: var(--text);
-        }
-        
-        #engine-selector:disabled {
-            opacity: 0.7;
-            cursor: not-allowed;
-        }
+        #engine-selector option { background: var(--surface); color: var(--text); }
+        #engine-selector:disabled { opacity: 0.7; cursor: not-allowed; }
 
-        #main-input {
-            flex: 1;
-            background: transparent;
-            border: none;
-            color: var(--text);
-            font-size: 1.2rem;
-            outline: none;
-            padding: 10px 0;
-            width: 100%;
-        }
+        #main-input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 1.2rem; outline: none; padding: 10px 0; width: 100%; }
+        #main-input::placeholder { color: var(--primary); opacity: 0.6; }
 
-        #main-input::placeholder {
-            color: var(--primary);
-            opacity: 0.6;
-        }
+        .dork-section { display: none; width: 100%; max-width: 800px; margin-top: 30px; padding: 0 20px; }
+        .dork-section.active { display: block; animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .dork-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .dork-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 15px; }
+        .dork-card { background: var(--surface); border: 1px solid var(--border); padding: 15px; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 6px var(--shadow); display: flex; align-items: center; gap: 10px; position: relative; transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); animation: fadeIn 0.4s ease forwards; opacity: 0; }
+        .dork-card:hover { transform: translateY(-5px); border-color: var(--primary); box-shadow: 0 10px 15px var(--shadow); }
+        .dork-card.selected { background: var(--text); color: var(--bg); border-color: var(--text); transform: scale(1.02); }
 
-        .dork-section {
-            display: none;
-            width: 100%;
-            max-width: 800px;
-            margin-top: 30px;
-            padding: 0 20px;
-        }
+        .delete-btn { color: #ff4757; transition: all 0.2s; cursor: pointer; }
+        .delete-btn:hover { color: #ff6b81; transform: scale(1.2); }
+        .dork-card .delete-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: none; }
+        .dork-card:hover .delete-btn { display: block; }
 
-        .dork-section.active {
-            display: block;
-            animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        .dork-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 15px;
-        }
-
-        .dork-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-            gap: 15px;
-        }
-
-        .dork-card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            padding: 15px;
-            border-radius: 12px;
-            cursor: pointer;
-            box-shadow: 0 4px 6px var(--shadow);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            position: relative;
-            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            animation: fadeIn 0.4s ease forwards;
-            opacity: 0;
-        }
-
-        .dork-card:nth-child(1) { animation-delay: 0.05s; }
-        .dork-card:nth-child(2) { animation-delay: 0.1s; }
-        .dork-card:nth-child(3) { animation-delay: 0.15s; }
-        .dork-card:nth-child(4) { animation-delay: 0.2s; }
-
-        .dork-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
-            box-shadow: 0 10px 15px var(--shadow);
-        }
-
-        .dork-card.selected {
-            background: var(--text);
-            color: var(--bg);
-            border-color: var(--text);
-            transform: scale(1.02);
-        }
-
-        .dork-card .delete-dork {
-            position: absolute;
-            right: 10px;
-            top: 50%;
-            transform: translateY(-50%);
-            color: #ff4757;
-            display: none;
-            transition: all 0.2s;
-        }
-        
-        .dork-card .delete-dork:hover { color: #ff6b81; transform: translateY(-50%) scale(1.2); }
-        .dork-card:hover .delete-dork { display: block; }
-
-        .btn-add {
-            padding: 8px 16px;
-            background: var(--text);
-            color: var(--bg);
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.2s;
-        }
+        .btn-add { padding: 8px 16px; background: var(--text); color: var(--bg); border: none; border-radius: 8px; cursor: pointer; font-weight: 600; transition: all 0.2s; }
         .btn-add:hover { transform: translateY(-2px); box-shadow: 0 4px 8px var(--shadow); }
 
-        /* Modal */
-        .modal {
-            position: fixed;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.5);
-            backdrop-filter: blur(8px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 1000;
-            opacity: 0; transition: opacity 0.3s ease;
-        }
+        .bookmarks-section { width: 100%; max-width: 800px; margin-top: 40px; padding: 0 20px 40px 20px; animation: fadeIn 0.5s ease forwards; }
+        .bookmarks-header { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--primary); font-size: 0.9rem; margin-bottom: 15px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; }
+        .bookmarks-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+        .bookmark-card { background: var(--surface); border: 1px solid var(--border); padding: 10px 16px; border-radius: 20px; cursor: pointer; display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-weight: 500; font-size: 0.9rem; transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 2px 5px var(--shadow); }
+        .bookmark-card:hover { transform: translateY(-3px); border-color: var(--text); box-shadow: 0 5px 12px var(--shadow); }
+
+        /* Modal Base */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; z-index: 1000; opacity: 0; transition: opacity 0.3s ease; }
         .modal.active { display: flex; opacity: 1; }
-        
-        .modal-content {
-            background: var(--surface);
-            padding: 30px;
-            border-radius: 20px;
-            width: 90%;
-            max-width: 400px;
-            border: 1px solid var(--border);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-            transform: translateY(20px) scale(0.95);
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
+        .modal-content { background: var(--surface); padding: 30px; border-radius: 20px; width: 90%; max-width: 400px; border: 1px solid var(--border); box-shadow: 0 20px 40px rgba(0,0,0,0.3); transform: translateY(20px) scale(0.95); transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .modal.active .modal-content { transform: translateY(0) scale(1); }
-        
-        .modal input {
-            width: 100%;
-            padding: 12px;
-            margin: 15px 0;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            background: var(--bg);
-            color: var(--text);
-            outline: none;
-            transition: border-color 0.3s;
-        }
+        .modal input { width: 100%; padding: 12px; margin: 10px 0 15px 0; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); outline: none; transition: border-color 0.3s; }
         .modal input:focus { border-color: var(--text); }
-        
-        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; }
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 10px; }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        @keyframes slideUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
+        /* Editor Modal Specifics */
+        #bg-editor-list { max-height: 45vh; overflow-y: auto; margin: 15px 0; padding-right: 5px; }
+        .bg-editor-item { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 15px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; position: relative; }
+        .bg-editor-item .full-col { grid-column: 1 / -1; }
+        .bg-editor-item label { font-size: 0.8rem; font-weight: 600; color: var(--primary); display: block; margin-bottom: 5px; }
+        .bg-editor-item input { margin: 0; padding: 8px; width: 100%; }
+        .bg-editor-item input[type="color"] { padding: 2px 5px; height: 35px; cursor: pointer; }
+        .delete-shape { position: absolute; top: -10px; right: -10px; background: #ff4757; color: white; border: none; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; box-shadow: 0 2px 5px var(--shadow); transition: transform 0.2s; }
+        .delete-shape:hover { transform: scale(1.15); background: #ff6b81; }
 
-        /* Toast */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(100px);
-            background: var(--text);
-            color: var(--bg);
-            padding: 12px 24px;
-            border-radius: 30px;
-            opacity: 0;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            z-index: 2000;
-            box-shadow: 0 10px 20px var(--shadow);
-        }
-        .toast.show {
-            transform: translateX(-50%) translateY(0);
-            opacity: 1;
-        }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
-        /* Responsive Design */
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(100px); background: var(--text); color: var(--bg); padding: 12px 24px; border-radius: 30px; opacity: 0; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 2000; box-shadow: 0 10px 20px var(--shadow); font-weight: 500; }
+        .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
         @media (max-width: 600px) {
-            .logo-main { font-size: 3rem; }
-            .logo-sub { font-size: 0.85rem; }
+            .logo-main { font-size: 3rem; } .logo-sub { font-size: 0.85rem; }
             .input-area { flex-direction: column; align-items: stretch; gap: 10px; }
-            #engine-selector { margin-right: 0; width: 100%; }
-            #main-input { text-align: center; }
+            #engine-selector { margin-right: 0; width: 100%; } #main-input { text-align: center; }
             .dork-header { flex-direction: column; gap: 10px; text-align: center; }
-            .dropdown-menu { min-width: 200px; }
+            .bg-editor-item { grid-template-columns: 1fr; }
         }
-
-        @media (min-width: 1600px) {
-            .main-container, .dork-section { max-width: 1000px; }
-            .logo-main { font-size: 5rem; }
-            .logo-sub { font-size: 1.2rem; }
-            #main-input { font-size: 1.5rem; }
-        }
+		body{
+		user-select: none;
+	}
     </style>
 </head>
 <body data-theme="light">
 
-    <div class="bg-effect" id="bg-effect">
-        <div class="bg-shape shape1"></div>
-        <div class="bg-shape shape2"></div>
-        <div class="bg-shape shape3"></div>
-    </div>
+    <div class="bg-effect" id="bg-effect"></div>
 
     <div class="top-bar">
-        <button class="icon-btn" id="bg-toggle" title="Toggle Background Effect">
-            <i class="fas fa-magic"></i>
-        </button>
-        <button class="icon-btn" id="theme-toggle" title="Toggle Theme">
-            <i class="fas fa-moon"></i>
-        </button>
+        <button class="icon-btn" id="bg-settings-btn" title="Arkaplan Ayarları"><i class="fas fa-palette"></i></button>
+        <button class="icon-btn" id="bg-toggle" title="Efekti Aç/Kapat"><i class="fas fa-magic"></i></button>
+        <button class="icon-btn" id="theme-toggle" title="Temayı Değiştir"><i class="fas fa-moon"></i></button>
     </div>
 
     <div class="main-container">
@@ -479,417 +211,292 @@
 
         <div class="search-wrapper">
             <div class="mode-tabs">
-                <div class="mode-tab active" data-mode="web">
-                    <i class="fas fa-globe"></i> <span id="lbl-web">Web</span>
-                </div>
-                <div class="mode-tab" data-mode="dork">
-                    <i class="fas fa-code"></i> <span id="lbl-dorks">Dorks</span>
-                </div>
-                <div class="mode-tab" data-mode="yt">
-                    <i class="fab fa-youtube"></i> YouTube
-                </div>
+                <div class="mode-tab active" data-mode="web"><i class="fas fa-globe"></i> <span id="lbl-web">Web</span></div>
+                <div class="mode-tab" data-mode="dork"><i class="fas fa-code"></i> <span id="lbl-dorks">Dorks</span></div>
+                <div class="mode-tab" data-mode="yt"><i class="fab fa-youtube"></i> YouTube</div>
                 <div class="mode-tab" data-mode="more" id="more-tab">
                     <i class="fas fa-ellipsis-h"></i> <span id="lbl-more">Daha Fazlası</span>
-                    <div class="dropdown-menu">
-                        <div class="dropdown-item" data-mode="wikipedia"><i class="fab fa-wikipedia-w"></i> Wikipedia</div>
-                        <div class="dropdown-item" data-mode="twitter"><i class="fab fa-twitter" style="color:#1DA1F2;"></i> Twitter / X</div>
-                        <div class="dropdown-item" data-mode="reddit"><i class="fab fa-reddit" style="color:#FF5700;"></i> Reddit</div>
-                        <div class="dropdown-item" data-mode="amazon"><i class="fab fa-amazon" style="color:#FF9900;"></i> Amazon</div>
-                        <div class="dropdown-item" data-mode="github"><i class="fab fa-github"></i> GitHub</div>
-                    </div>
+                    <div class="dropdown-menu" id="more-dropdown"></div>
                 </div>
             </div>
 
             <div class="input-area">
-                <select id="engine-selector">
-                    </select>
-                <input type="text" id="main-input" placeholder="Search or enter URL..." autocomplete="off" spellcheck="false">
-                <button class="icon-btn" style="box-shadow:none; border:none;" id="search-btn">
-                    <i class="fas fa-arrow-right"></i>
-                </button>
+                <select id="engine-selector"></select>
+                <input type="text" id="main-input" placeholder="Arama yap veya URL gir..." autocomplete="off" spellcheck="false">
+                <button class="icon-btn" style="box-shadow:none; border:none;" id="search-btn"><i class="fas fa-arrow-right"></i></button>
             </div>
         </div>
     </div>
 
     <div class="dork-section" id="dork-section">
         <div class="dork-header">
-            <h3 id="lbl-select-dork">Select a Dork Filter</h3>
-            <button class="btn-add" id="add-dork-btn"><i class="fas fa-plus"></i> <span id="lbl-custom">Custom</span></button>
+            <h3 id="lbl-select-dork">Dork Filtresi Seç</h3>
+            <button class="btn-add" id="add-dork-btn"><i class="fas fa-plus"></i> <span id="lbl-custom">Özel</span></button>
         </div>
-        <div class="dork-grid" id="dork-grid">
-            </div>
+        <div class="dork-grid" id="dork-grid"></div>
+    </div>
+
+    <div class="bookmarks-section" id="bookmarks-section">
+        <div class="bookmarks-header">Hızlı Erişim <button class="icon-btn" id="add-bookmark-btn" style="width:26px; height:26px; font-size:0.7rem; margin-left:5px;" title="Link Ekle"><i class="fas fa-plus"></i></button></div>
+        <div class="bookmarks-grid" id="bookmarks-grid"></div>
     </div>
 
     <div class="modal" id="dork-modal">
         <div class="modal-content">
-            <h3 id="lbl-modal-title">Add Custom Dork</h3>
-            <p id="lbl-modal-prompt" style="font-size: 0.8rem; margin-top:5px; color:var(--primary);">Enter domain (e.g., example.com)</p>
+            <h3 id="lbl-modal-title">Özel Dork Ekle</h3>
+            <p id="lbl-modal-prompt" style="font-size: 0.8rem; margin-top:5px; color:var(--primary);">Alan adı girin (örn: example.com)</p>
             <input type="text" id="dork-domain-input" placeholder="example.com">
             <div class="modal-actions">
-                <button class="btn-add" style="background:var(--bg); color:var(--text); border:1px solid var(--border);" id="close-modal-btn">Cancel</button>
-                <button class="btn-add" id="save-dork-btn">Save</button>
+                <button class="btn-add" style="background:var(--bg); color:var(--text); border:1px solid var(--border);" id="close-modal-btn">İptal</button>
+                <button class="btn-add" id="save-dork-btn">Kaydet</button>
             </div>
         </div>
     </div>
 
-    <div class="toast" id="toast">Message</div>
+    <div class="modal" id="site-modal">
+        <div class="modal-content">
+            <h3>Özel Arama Sitesi Ekle</h3>
+            <p style="font-size: 0.8rem; margin-top:5px; color:var(--primary);">Sitenin arama URL'sini yapıştırın</p>
+            <input type="text" id="site-name-input" placeholder="Site Adı (örn: MyInstants)">
+            <input type="text" id="site-url-input" placeholder="Arama URL (örn: https://.../?name=)">
+            <div class="modal-actions">
+                <button class="btn-add" style="background:var(--bg); color:var(--text); border:1px solid var(--border);" id="close-site-modal-btn">İptal</button>
+                <button class="btn-add" id="save-site-btn">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="bookmark-modal">
+        <div class="modal-content">
+            <h3>Hızlı Erişim Linki Ekle</h3>
+            <p style="font-size: 0.8rem; margin-top:5px; color:var(--primary);">Site adını ve URL'sini girin</p>
+            <input type="text" id="bookmark-name-input" placeholder="Site Adı (örn: Kendi Sitem)">
+            <input type="text" id="bookmark-url-input" placeholder="URL (örn: https://...)">
+            <div class="modal-actions">
+                <button class="btn-add" style="background:var(--bg); color:var(--text); border:1px solid var(--border);" id="close-bookmark-modal-btn">İptal</button>
+                <button class="btn-add" id="save-bookmark-btn">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="bg-settings-modal">
+        <div class="modal-content" style="max-width: 500px;">
+            <h3>Arkaplan Efektleri</h3>
+            <p style="font-size: 0.8rem; margin-top:5px; color:var(--primary);">Renkleri, sembolleri ve bulanıklığı anlık ayarla</p>
+            <div id="bg-editor-list"></div>
+            <button class="btn-add" id="add-bg-shape-btn" style="width:100%; margin-bottom: 10px; background:var(--bg); color:var(--text); border:1px dashed var(--text);"><i class="fas fa-plus"></i> Yeni Şekil/Sembol Ekle</button>
+            <div class="modal-actions">
+                <button class="btn-add" id="close-bg-settings-btn">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Mesaj</div>
 
     <script>
-        // --- TRANSLATIONS ---
         const translations = {
-            en: {
-                web: "Web", dorks: "Dorks", more: "More",
-                searchPlaceholder: "Search or enter URL...",
-                dorkPlaceholder: "Enter query for dork search...",
-                searchSitePlaceholder: "Search on ",
-                selectDork: "Select a Dork Filter",
-                custom: "Custom",
-                modalTitle: "Add Custom Dork",
-                modalPrompt: "Enter domain (e.g., example.com)",
-                cancel: "Cancel",
-                save: "Save",
-                dorkRemoved: "Dork removed.",
-                selectDorkToast: "Select a dork to activate filter.",
-                dorkAdded: "Custom dork added!",
-                dorkExists: "Dork already exists."
-            },
-            tr: {
-                web: "Web", dorks: "Dorklar", more: "Daha Fazlası",
-                searchPlaceholder: "Ara veya URL gir...",
-                dorkPlaceholder: "Dork araması için sorgu gir...",
-                searchSitePlaceholder: "Şurada ara: ",
-                selectDork: "Dork Filtresi Seç",
-                custom: "Özel",
-                modalTitle: "Özel Dork Ekle",
-                modalPrompt: "Alan adı girin (örn: example.com)",
-                cancel: "İptal",
-                save: "Kaydet",
-                dorkRemoved: "Dork silindi.",
-                selectDorkToast: "Filtreyi aktifleştirmek için dork seçin.",
-                dorkAdded: "Özel dork eklendi!",
-                dorkExists: "Dork zaten var."
-            }
+            en: { web: "Web", dorks: "Dorks", more: "More", addSite: "Add Custom Site", searchPlaceholder: "Search or enter URL...", dorkPlaceholder: "Enter query for dork search...", searchSitePlaceholder: "Search on ", selectDork: "Select a Dork Filter", custom: "Custom", modalTitle: "Add Custom Dork", modalPrompt: "Enter domain (e.g., example.com)", cancel: "Cancel", save: "Save", dorkRemoved: "Dork removed.", selectDorkToast: "Select a dork to activate filter.", dorkAdded: "Custom dork added!", dorkExists: "Dork already exists.", siteAdded: "Custom site added!", siteRemoved: "Custom site removed!", bookmarkAdded: "Bookmark added!", bookmarkRemoved: "Bookmark removed!" },
+            tr: { web: "Web", dorks: "Dorklar", more: "Daha Fazlası", addSite: "Özel Site Ekle", searchPlaceholder: "Ara veya URL gir...", dorkPlaceholder: "Dork araması için sorgu gir...", searchSitePlaceholder: "Şurada ara: ", selectDork: "Dork Filtresi Seç", custom: "Özel", modalTitle: "Özel Dork Ekle", modalPrompt: "Alan adı girin (örn: example.com)", cancel: "İptal", save: "Kaydet", dorkRemoved: "Dork silindi.", selectDorkToast: "Filtreyi aktifleştirmek için dork seçin.", dorkAdded: "Özel dork eklendi!", dorkExists: "Dork zaten var.", siteAdded: "Özel site eklendi!", siteRemoved: "Özel site silindi!", bookmarkAdded: "Link eklendi!", bookmarkRemoved: "Link silindi!" }
         };
 
         const userLang = (navigator.language || navigator.userLanguage).startsWith('tr') ? 'tr' : 'en';
         const t = translations[userLang];
 
-        // --- DATA STRUCTURES ---
-        const engines = {
-            google: "https://www.google.com/search?q=",
-            yandex: "https://yandex.com/search/?text=",
-            brave: "https://search.brave.com/search?q=",
-            ddg: "https://duckduckgo.com/?q=",
-            yahoo: "https://search.yahoo.com/search?p=",
-            bing: "https://www.bing.com/search?q=",
-            startpage: "https://www.startpage.com/sp/search?query=",
-            ecosia: "https://www.ecosia.org/search?q=",
-            swisscows: "https://swisscows.com/web?query="
-        };
+        const engines = { google: "https://www.google.com/search?q=", yandex: "https://yandex.com/search/?text=", brave: "https://search.brave.com/search?q=", ddg: "https://duckduckgo.com/?q=", yahoo: "https://search.yahoo.com/search?p=", bing: "https://www.bing.com/search?q=", startpage: "https://www.startpage.com/sp/search?query=", ecosia: "https://www.ecosia.org/search?q=", swisscows: "https://swisscows.com/web?query=" };
+        const baseSiteUrls = { yt: "https://www.youtube.com/results?search_query=", wikipedia: userLang === 'tr' ? "https://tr.wikipedia.org/wiki/Special:Search?search=" : "https://en.wikipedia.org/wiki/Special:Search?search=", twitter: "https://twitter.com/search?q=", reddit: "https://www.reddit.com/search/?q=", amazon: "https://www.amazon.com/s?k=", github: "https://github.com/search?q=" };
+        const baseSiteLogos = { yt: { main: '<i class="fab fa-youtube" style="color:#ff0000;"></i> YouTube', sub: "Video Platform" }, wikipedia: { main: '<i class="fab fa-wikipedia-w"></i> Wikipedia', sub: "The Free Encyclopedia" }, twitter: { main: '<i class="fab fa-twitter" style="color:#1DA1F2;"></i> Twitter', sub: "What's happening?" }, reddit: { main: '<i class="fab fa-reddit" style="color:#FF5700;"></i> Reddit', sub: "Dive into anything" }, amazon: { main: '<i class="fab fa-amazon" style="color:#FF9900;"></i> Amazon', sub: "Online Shopping" }, github: { main: '<i class="fab fa-github"></i> GitHub', sub: "Build software better" } };
+        const baseSitesForDropdown = [ { id: "wikipedia", name: "Wikipedia", icon: "fab fa-wikipedia-w", color: "" }, { id: "twitter", name: "Twitter / X", icon: "fab fa-twitter", color: "#1DA1F2" }, { id: "reddit", name: "Reddit", icon: "fab fa-reddit", color: "#FF5700" }, { id: "amazon", name: "Amazon", icon: "fab fa-amazon", color: "#FF9900" }, { id: "github", name: "GitHub", icon: "fab fa-github", color: "" } ];
+        
+        const defaultBookmarks = [ { name: "ChatGPT", url: "https://chatgpt.com", icon: "fas fa-robot", color: "#10a37f" }, { name: "Gemini", url: "https://gemini.google.com", icon: "fas fa-sparkles", color: "#8e44ad" }, { name: "YouTube", url: "https://youtube.com", icon: "fab fa-youtube", color: "#ff0000" }, { name: "Gmail", url: "https://mail.google.com", icon: "fas fa-envelope", color: "#EA4335" }, { name: "GitHub", url: "https://github.com", icon: "fab fa-github", color: "" }, { name: "Spotify", url: "https://open.spotify.com", icon: "fab fa-spotify", color: "#1DB954" }, { name: "WhatsApp", url: "https://web.whatsapp.com", icon: "fab fa-whatsapp", color: "#25D366" }, { name: "Reddit", url: "https://reddit.com", icon: "fab fa-reddit", color: "#FF5700" }, { name: "Twitter", url: "https://twitter.com", icon: "fab fa-twitter", color: "#1DA1F2" }, { name: "Twitch", url: "https://twitch.tv", icon: "fab fa-twitch", color: "#9146FF" } ];
 
-        const siteUrls = {
-            yt: "https://www.youtube.com/results?search_query=",
-            wikipedia: userLang === 'tr' ? "https://tr.wikipedia.org/wiki/Special:Search?search=" : "https://en.wikipedia.org/wiki/Special:Search?search=",
-            twitter: "https://twitter.com/search?q=",
-            reddit: "https://www.reddit.com/search/?q=",
-            amazon: "https://www.amazon.com/s?k=",
-            github: "https://github.com/search?q="
-        };
+        let siteUrls = { ...baseSiteUrls }; let siteLogos = { ...baseSiteLogos };
+        const allEnginesHTML = `<option value="google">Google</option><option value="yandex">Yandex</option><option value="brave">Brave</option><option value="ddg">DuckDuckGo</option><option value="yahoo">Yahoo</option><option value="bing">Bing</option><option value="startpage">Startpage</option><option value="ecosia">Ecosia</option><option value="swisscows">Swisscows</option>`;
+        const extensions = ".com, .net, .org, .info, .biz, .co, .io, .me, .tv, .cc, .us, .uk, .ca, .de, .tr, .xyz, .app, .dev".split(',').map(e => e.trim());
+        const builtInDorks = [ "site:drive.google.com xyz", "site:youtube.com xyz", "site:pastebin.com xyz", "site:github.com xyz", "site:docs.google.com xyz", "site:mediafire.com xyz" ];
 
-        const siteLogos = {
-            yt: { main: '<i class="fab fa-youtube" style="color:#ff0000;"></i> YouTube', sub: "Video Platform" },
-            wikipedia: { main: '<i class="fab fa-wikipedia-w"></i> Wikipedia', sub: "The Free Encyclopedia" },
-            twitter: { main: '<i class="fab fa-twitter" style="color:#1DA1F2;"></i> Twitter', sub: "What's happening?" },
-            reddit: { main: '<i class="fab fa-reddit" style="color:#FF5700;"></i> Reddit', sub: "Dive into anything" },
-            amazon: { main: '<i class="fab fa-amazon" style="color:#FF9900;"></i> Amazon', sub: "Online Shopping" },
-            github: { main: '<i class="fab fa-github"></i> GitHub', sub: "Build software better" }
-        };
-
-        const allEnginesHTML = `
-            <option value="google">Google</option>
-            <option value="yandex">Yandex</option>
-            <option value="brave">Brave</option>
-            <option value="ddg">DuckDuckGo</option>
-            <option value="yahoo">Yahoo</option>
-            <option value="bing">Bing</option>
-            <option value="startpage">Startpage</option>
-            <option value="ecosia">Ecosia</option>
-            <option value="swisscows">Swisscows</option>
-        `;
-
-        const extensionsRaw = ".com, .net, .org, .info, .biz, .name, .co, .io, .me, .tv, .cc, .us, .uk, .ca, .de, .fr, .it, .es, .nl, .ru, .cn, .jp, .br, .au, .tr, .eu, .in, .mx, .za, .ch, .xyz, .top, .online, .site, .tech, .club, .space, .store, .shop, .app, .dev, .blog, .news, .live, .studio, .design, .art, .photography, .agency, .marketing, .solutions, .systems, .network, .digital, .media, .zone, .today, .world, .global, .international, .center, .guru, .expert, .tips, .guide, .how, .academy, .institute, .education, .university, .school, .training, .courses, .career, .jobs, .work, .company, .enterprise, .ltd, .inc, .gmbh, .llc, .ai, .cloud, .vip, .pro, .fun, .one, .life, .love, .bank, .finance, .money, .capital, .investments, .credit, .insurance, .tax, .law, .legal, .attorney, .court, .gov, .mil, .edu, .int, .museum, .travel, .hotel, .restaurant, .bar, .pub, .cafe, .pizza, .food, .kitchen, .wine, .beer, .fashion, .style, .beauty, .health, .doctor, .hospital, .fitness, .sport, .game, .play, .funny, .meme, .lol, .ninja, .rocks, .cool, .best, .win, .success, .gold, .diamond, .luxury, .aaa, .aarp, .abbott, .abogado, .accountant, .actor, .ads, .adult, .africa, .airforce, .alsace, .amsterdam, .apartments, .army, .associates, .auction, .audio, .auto, .baby, .band, .bargains, .bet, .bike, .bingo, .bio, .black, .blue, .boutique, .builders, .business, .cab, .camera, .camp, .cards, .care, .careers, .cash, .casino, .catering, .chat, .cheap, .church, .city, .cleaning, .clinic, .clothing, .coffee, .college, .community, .computer, .construction, .consulting, .contractors, .country, .cricket, .cruises, .dating, .deals, .degree, .delivery, .dental, .dentist, .direct, .directory, .discount, .dog, .domains, .download, .earth, .energy, .engineer, .engineering, .equipment, .estate, .events, .exchange, .express, .fail, .family, .farm, .feedback, .film, .financial, .fish, .flights, .florist, .football, .forsale, .forum, .foundation, .fund, .furniture, .futbol, .gallery, .games, .garden, .gift, .gifts, .glass, .graphics, .gratis, .green, .gripe, .group, .guitars, .haus, .healthcare, .holiday, .homes, .horse, .host, .house, .immo, .immobilien, .industries, .ink, .insure, .irish, .jewelry, .land, .lawyer, .lease, .lighting, .limited, .loan, .loans, .london, .ltda, .maison, .management, .market, .mba, .memorial, .men, .menu, .miami, .moda, .mortgage, .movie, .nagoya, .navy, .nyc, .partners, .parts, .party, .pet, .photo, .photos, .pictures, .place, .plumbing, .plus, .productions, .properties, .qpon, .quebec, .racing, .recipes, .rehab, .rent, .rentals, .repair, .report, .republican, .rest, .review, .reviews, .rip, .run, .sale, .salon, .sarl, .schule, .science, .security, .services, .sex, .sexy, .shoes, .shopping, .show, .singles, .ski, .soccer, .social, .software, .solar, .supplies, .supply, .support, .surgery, .tattoo, .taxi, .team, .technology, .tennis, .theater, .theatre, .tires, .tools, .tours, .town, .toys, .trade, .vacations, .ventures, .vet, .viajes, .video, .villas, .vision, .voyage, .watch, .webcam, .website, .wedding, .whoswho, .wiki, .works, .wtf, .yoga";
-        const extensions = extensionsRaw.split(',').map(e => e.trim());
-
-        const builtInDorks = [
-            "site:drive.google.com xyz",
-            "site:youtube.com xyz",
-            "site:justpaste.it xyz",
-            "site:pastebin.com xyz",
-            "site:github.com xyz",
-            "site:docs.google.com xyz",
-            "site:dropbox.com xyz",
-            "site:mediafire.com xyz",
-            "site:scribd.com xyz",
-            "site:slideshare.net xyz"
+        const defaultBgShapes = [
+            { id: 's1', color: '#6c5ce7', size: 350, blur: 100, symbol: '', top: 5, left: 15, delay: 0 },
+            { id: 's2', color: '#00cec9', size: 450, blur: 100, symbol: '', top: 60, left: 70, delay: -5 },
+            { id: 's3', color: '#ff7675', size: 300, blur: 100, symbol: '', top: 40, left: 60, delay: -10 }
         ];
-
-        // --- STATE ---
-        let currentMode = 'web'; 
-        let selectedDork = null;
+        
+        let bgShapes = JSON.parse(localStorage.getItem('hub_bgShapes')) || defaultBgShapes;
+        let currentMode = 'web'; let selectedDork = null;
         let customDorks = JSON.parse(localStorage.getItem('hub_customDorks')) || [];
+        let customSites = JSON.parse(localStorage.getItem('hub_customSites')) || {};
+        let customBookmarks = JSON.parse(localStorage.getItem('hub_customBookmarks')) || [];
 
-        // --- DOM ELEMENTS ---
-        const input = document.getElementById('main-input');
-        const searchBtn = document.getElementById('search-btn');
-        const engineSelector = document.getElementById('engine-selector');
-        const modeTabs = document.querySelectorAll('.mode-tab');
-        const dropdownItems = document.querySelectorAll('.dropdown-item');
-        const dorkSection = document.getElementById('dork-section');
-        const dorkGrid = document.getElementById('dork-grid');
-        const themeToggle = document.getElementById('theme-toggle');
-        const bgToggle = document.getElementById('bg-toggle');
-        const bgEffect = document.getElementById('bg-effect');
-        const toastEl = document.getElementById('toast');
-        const logoMain = document.getElementById('logo-main');
-        const logoSub = document.getElementById('logo-sub');
-        const logoArea = document.getElementById('main-logo-area');
+        const input = document.getElementById('main-input'); const searchBtn = document.getElementById('search-btn'); const engineSelector = document.getElementById('engine-selector'); const modeTabs = document.querySelectorAll('.mode-tab'); const dorkSection = document.getElementById('dork-section'); const themeToggle = document.getElementById('theme-toggle'); const bgToggle = document.getElementById('bg-toggle'); const bgEffect = document.getElementById('bg-effect'); const toastEl = document.getElementById('toast'); const logoMain = document.getElementById('logo-main'); const logoSub = document.getElementById('logo-sub'); const dropdownMenu = document.getElementById('more-dropdown');
 
-        // --- INIT ---
         function init() {
-            // Apply Translations
-            document.getElementById('lbl-web').innerText = t.web;
-            document.getElementById('lbl-dorks').innerText = t.dorks;
-            document.getElementById('lbl-more').innerText = t.more;
-            document.getElementById('lbl-select-dork').innerText = t.selectDork;
-            document.getElementById('lbl-custom').innerText = t.custom;
-            document.getElementById('lbl-modal-title').innerText = t.modalTitle;
-            document.getElementById('lbl-modal-prompt').innerText = t.modalPrompt;
-            document.getElementById('close-modal-btn').innerText = t.cancel;
-            document.getElementById('save-dork-btn').innerText = t.save;
-            
-            engineSelector.innerHTML = allEnginesHTML;
+            document.getElementById('lbl-web').innerText = t.web; document.getElementById('lbl-dorks').innerText = t.dorks; document.getElementById('lbl-more').innerText = t.more; document.getElementById('lbl-select-dork').innerText = t.selectDork; document.getElementById('lbl-custom').innerText = t.custom; document.getElementById('lbl-modal-title').innerText = t.modalTitle; document.getElementById('lbl-modal-prompt').innerText = t.modalPrompt; document.getElementById('close-modal-btn').innerText = t.cancel; document.getElementById('save-dork-btn').innerText = t.save;
+            engineSelector.innerHTML = allEnginesHTML; engineSelector.value = localStorage.getItem('hub_engine') || 'google';
+            const savedTheme = localStorage.getItem('hub_theme') || 'light'; document.body.setAttribute('data-theme', savedTheme); updateThemeIcon(savedTheme);
+            if(localStorage.getItem('hub_bg') !== 'false') bgEffect.classList.add('active');
 
-            // Load Engine & Theme & Bg
-            engineSelector.value = localStorage.getItem('hub_engine') || 'google';
-            const savedTheme = localStorage.getItem('hub_theme') || 'light';
-            document.body.setAttribute('data-theme', savedTheme);
-            updateThemeIcon(savedTheme);
-
-            const isBgActive = localStorage.getItem('hub_bg') !== 'false';
-            if(isBgActive) bgEffect.classList.add('active');
-
-            setMode('web');
-            renderDorks();
-            bindEvents();
+            loadCustomSites(); renderDropdown(); renderBookmarks(); setMode('web'); renderDorks();
+            renderBgEffect(); bindEvents();
         }
 
-        // --- CORE LOGIC ---
-        function isUrl(text) {
-            if (text.includes(' ')) return false;
-            return extensions.some(ext => text.toLowerCase().endsWith(ext) || text.toLowerCase().includes(ext + '/'));
+        function saveBgShapes() { localStorage.setItem('hub_bgShapes', JSON.stringify(bgShapes)); renderBgEffect(); }
+
+        function renderBgEffect() {
+            bgEffect.innerHTML = '';
+            bgShapes.forEach(s => {
+                const el = document.createElement('div'); el.className = 'bg-shape';
+                el.style.width = s.size + 'px'; el.style.height = s.size + 'px';
+                el.style.top = s.top + '%'; el.style.left = s.left + '%';
+                el.style.animationDelay = s.delay + 's';
+                el.style.filter = s.blur > 0 ? `blur(${s.blur}px)` : 'none';
+                
+                if(s.symbol && s.symbol.trim() !== '') {
+                    el.innerText = s.symbol; el.style.background = 'transparent';
+                    el.style.color = s.color; el.style.fontSize = (s.size * 0.6) + 'px';
+                } else {
+                    el.style.background = s.color; el.style.color = 'transparent';
+                }
+                bgEffect.appendChild(el);
+            });
         }
+
+        function renderBgEditor() {
+            const list = document.getElementById('bg-editor-list'); list.innerHTML = '';
+            bgShapes.forEach((s, index) => {
+                const div = document.createElement('div'); div.className = 'bg-editor-item';
+                div.innerHTML = `
+                    <button class="delete-shape" data-idx="${index}"><i class="fas fa-times"></i></button>
+                    <div><label>Renk</label><input type="color" class="shp-color" value="${s.color}"></div>
+                    <div><label>Boyut (px)</label><input type="number" class="shp-size" value="${s.size}" min="10" max="1000"></div>
+                    <div><label>Bulanıklık (px)</label><input type="number" class="shp-blur" value="${s.blur}" min="0" max="500"></div>
+                    <div><label>Sembol / Yazı (Boş=Yuvarlak)</label><input type="text" class="shp-symbol" value="${s.symbol}" placeholder="Örn: ✦ veya 🎶"></div>
+                `;
+                
+                div.querySelector('.shp-color').oninput = (e) => { s.color = e.target.value; saveBgShapes(); };
+                div.querySelector('.shp-size').oninput = (e) => { s.size = parseInt(e.target.value) || 100; saveBgShapes(); };
+                div.querySelector('.shp-blur').oninput = (e) => { s.blur = parseInt(e.target.value) || 0; saveBgShapes(); };
+                div.querySelector('.shp-symbol').oninput = (e) => { s.symbol = e.target.value; saveBgShapes(); };
+                div.querySelector('.delete-shape').onclick = () => { bgShapes.splice(index, 1); saveBgShapes(); renderBgEditor(); };
+                
+                list.appendChild(div);
+            });
+        }
+
+        function loadCustomSites() { Object.keys(customSites).forEach(id => { siteUrls[id] = customSites[id].url; siteLogos[id] = { main: '<i class="fas fa-bookmark" style="color:var(--accent2)"></i> ' + customSites[id].name, sub: "Özel Arama" }; }); }
+
+        function isUrl(text) { if (text.includes(' ')) return false; return extensions.some(ext => text.toLowerCase().endsWith(ext) || text.toLowerCase().includes(ext + '/')); }
 
         function executeSearch() {
-            let query = input.value.trim();
-            if (!query) return;
-
-            if (siteUrls[currentMode]) {
-                window.open(siteUrls[currentMode] + encodeURIComponent(query), '_blank');
-                return;
-            }
-
-            // Check URL
-            if (isUrl(query)) {
-                if (!query.startsWith('http://') && !query.startsWith('https://')) {
-                    query = 'https://' + query;
-                }
-                window.open(query, '_blank');
-                return;
-            }
-
-            // Dork Mode
-            if (currentMode === 'dork' && selectedDork) {
-                query = selectedDork.replace('xyz', query);
-            }
-
-            // Web Search
-            const engine = engineSelector.value;
-            const searchUrl = engines[engine] + encodeURIComponent(query);
-            window.open(searchUrl, '_blank');
+            let query = input.value.trim(); if (!query) return;
+            if (siteUrls[currentMode]) { window.open(siteUrls[currentMode] + encodeURIComponent(query), '_blank'); return; }
+            if (isUrl(query)) { if (!query.startsWith('http://') && !query.startsWith('https://')) query = 'https://' + query; window.open(query, '_blank'); return; }
+            if (currentMode === 'dork' && selectedDork) { query = selectedDork.replace('xyz', query); }
+            const searchUrl = engines[engineSelector.value] + encodeURIComponent(query); window.open(searchUrl, '_blank');
         }
 
-        // --- UI UPDATES ---
-        function animateLogoChange(mainHtml, subText) {
-            logoArea.classList.add('zoom-in');
-            setTimeout(() => {
-                logoMain.innerHTML = mainHtml;
-                logoSub.innerText = subText;
-                logoArea.classList.remove('zoom-in');
-            }, 200);
-        }
+        function animateLogoChange(mainHtml, subText) { document.getElementById('main-logo-area').classList.add('zoom-in'); setTimeout(() => { logoMain.innerHTML = mainHtml; logoSub.innerText = subText; document.getElementById('main-logo-area').classList.remove('zoom-in'); }, 200); }
 
         function setMode(mode) {
-            if(mode === 'more') return; // Parent tab click ignored
-            currentMode = mode;
-            
-            // Tab active states
+            if(mode === 'more') return; currentMode = mode;
             modeTabs.forEach(t => t.classList.remove('active'));
-            if(siteUrls[mode] && mode !== 'yt') {
-                document.getElementById('more-tab').classList.add('active');
-            } else {
-                document.querySelector(`.mode-tab[data-mode="${mode}"]`).classList.add('active');
-            }
-
-            // Specific UI logic
-            if (mode === 'dork') {
-                dorkSection.classList.add('active');
-                engineSelector.style.display = 'block';
-                engineSelector.innerHTML = '<option value="google">Google</option>';
-                engineSelector.disabled = true;
-                input.placeholder = t.dorkPlaceholder;
-                animateLogoChange("HsH", "Helix Search Hub");
-            } else if (siteUrls[mode]) {
-                dorkSection.classList.remove('active');
-                engineSelector.style.display = 'none';
-                
-                let siteName = mode.charAt(0).toUpperCase() + mode.slice(1);
-                if(mode === 'yt') siteName = 'YouTube';
-                input.placeholder = t.searchSitePlaceholder + siteName + "...";
-                
-                animateLogoChange(siteLogos[mode].main, siteLogos[mode].sub);
-            } else {
-                // Web
-                dorkSection.classList.remove('active');
-                engineSelector.style.display = 'block';
-                engineSelector.innerHTML = allEnginesHTML;
-                engineSelector.disabled = false;
-                engineSelector.value = localStorage.getItem('hub_engine') || 'google';
-                input.placeholder = t.searchPlaceholder;
-                animateLogoChange("HsH", "Helix Search Hub");
-            }
+            if(siteUrls[mode] && mode !== 'yt') { document.getElementById('more-tab').classList.add('active'); } else { document.querySelector(`.mode-tab[data-mode="${mode}"]`).classList.add('active'); }
+            if (mode === 'dork') { dorkSection.classList.add('active'); engineSelector.style.display = 'block'; engineSelector.innerHTML = '<option value="google">Google</option>'; engineSelector.disabled = true; input.placeholder = t.dorkPlaceholder; animateLogoChange("HsH", "Helix Search Hub"); } else if (siteUrls[mode]) { dorkSection.classList.remove('active'); engineSelector.style.display = 'none'; input.placeholder = t.searchSitePlaceholder + (siteLogos[mode].main.replace(/<[^>]*>?/gm, '').trim()) + "..."; animateLogoChange(siteLogos[mode].main, siteLogos[mode].sub); } else { dorkSection.classList.remove('active'); engineSelector.style.display = 'block'; engineSelector.innerHTML = allEnginesHTML; engineSelector.disabled = false; engineSelector.value = localStorage.getItem('hub_engine') || 'google'; input.placeholder = t.searchPlaceholder; animateLogoChange("HsH", "Helix Search Hub"); }
             input.focus();
         }
 
         function renderDorks() {
-            dorkGrid.innerHTML = '';
-            const allDorks = [...builtInDorks, ...customDorks];
-            
-            allDorks.forEach((dork, index) => {
-                const isCustom = index >= builtInDorks.length;
-                const card = document.createElement('div');
-                card.className = `dork-card ${selectedDork === dork ? 'selected' : ''}`;
-                card.innerHTML = `
-                    <i class="fas ${isCustom ? 'fa-user-cog' : 'fa-filter'}"></i>
-                    <span style="font-size:0.9rem; word-break:break-all;">${dork.replace(' xyz', '')}</span>
-                    ${isCustom ? `<i class="fas fa-trash delete-dork" data-idx="${index - builtInDorks.length}"></i>` : ''}
-                `;
-                
-                card.onclick = (e) => {
-                    if(e.target.classList.contains('delete-dork')) {
-                        deleteCustomDork(e.target.getAttribute('data-idx'));
-                        return;
-                    }
-                    selectedDork = selectedDork === dork ? null : dork;
-                    renderDorks();
-                    input.focus();
-                };
-                dorkGrid.appendChild(card);
+            const grid = document.getElementById('dork-grid'); grid.innerHTML = '';
+            [...builtInDorks, ...customDorks].forEach((dork, index) => {
+                const isCustom = index >= builtInDorks.length; const card = document.createElement('div'); card.className = `dork-card ${selectedDork === dork ? 'selected' : ''}`;
+                card.innerHTML = `<i class="fas ${isCustom ? 'fa-user-cog' : 'fa-filter'}"></i><span style="font-size:0.9rem; word-break:break-all;">${dork.replace(' xyz', '')}</span>${isCustom ? `<i class="fas fa-trash delete-btn" data-idx="${index - builtInDorks.length}"></i>` : ''}`;
+                card.onclick = (e) => { if(e.target.classList.contains('delete-btn')) { customDorks.splice(e.target.getAttribute('data-idx'), 1); if(selectedDork === dork) selectedDork = null; localStorage.setItem('hub_customDorks', JSON.stringify(customDorks)); renderDorks(); showToast(t.dorkRemoved); return; } selectedDork = selectedDork === dork ? null : dork; renderDorks(); input.focus(); }; grid.appendChild(card);
             });
-
             if(currentMode === 'dork' && !selectedDork) showToast(t.selectDorkToast);
         }
 
-        function toggleTheme() {
-            const current = document.body.getAttribute('data-theme');
-            const newTheme = current === 'light' ? 'dark' : 'light';
-            document.body.setAttribute('data-theme', newTheme);
-            localStorage.setItem('hub_theme', newTheme);
-            updateThemeIcon(newTheme);
+        function renderDropdown() {
+            let html = ''; baseSitesForDropdown.forEach(s => { html += `<div class="dropdown-item" data-mode="${s.id}"><i class="${s.icon}" style="color:${s.color}"></i> ${s.name}</div>`; });
+            Object.keys(customSites).forEach(id => { html += `<div class="dropdown-item" data-mode="${id}"><i class="fas fa-bookmark" style="color:var(--accent2)"></i> ${customSites[id].name}<i class="fas fa-trash delete-btn delete-site" data-id="${id}" style="margin-left:auto; display:block; position:static; transform:none;"></i></div>`; });
+            html += `<hr style="border:none; border-top:1px solid var(--border); margin: 5px 0;"><div class="dropdown-item" id="add-custom-site-btn" style="color:var(--primary); justify-content:center;"><i class="fas fa-plus"></i> ${t.addSite}</div>`;
+            dropdownMenu.innerHTML = html;
+            dropdownMenu.querySelectorAll('.dropdown-item[data-mode]').forEach(item => { item.addEventListener('click', (e) => { if(e.target.classList.contains('delete-site')) { e.stopPropagation(); const id = e.target.getAttribute('data-id'); delete customSites[id]; delete siteUrls[id]; delete siteLogos[id]; localStorage.setItem('hub_customSites', JSON.stringify(customSites)); renderDropdown(); if(currentMode === id) setMode('web'); showToast(t.siteRemoved); return; } e.stopPropagation(); setMode(item.getAttribute('data-mode')); }); });
+            document.getElementById('add-custom-site-btn').addEventListener('click', (e) => { e.stopPropagation(); document.getElementById('site-modal').classList.add('active'); document.getElementById('site-name-input').focus(); });
         }
 
-        function updateThemeIcon(theme) {
-            themeToggle.innerHTML = theme === 'light' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>';
+        function renderBookmarks() { 
+            const grid = document.getElementById('bookmarks-grid'); 
+            let html = '';
+            defaultBookmarks.forEach(b => {
+                html += `<a href="${b.url}" target="_blank" class="bookmark-card"><i class="${b.icon}" style="color: ${b.color || 'var(--text)'}; font-size:1.1rem;"></i> ${b.name}</a>`;
+            });
+            customBookmarks.forEach((b, index) => {
+                html += `<div style="position:relative; display:inline-flex;">
+                            <a href="${b.url}" target="_blank" class="bookmark-card"><i class="fas fa-link" style="color: var(--text); font-size:1.1rem;"></i> ${b.name}</a>
+                            <i class="fas fa-times delete-bookmark-btn" data-idx="${index}" style="position:absolute; top:-5px; right:-5px; background:#ff4757; color:white; border-radius:50%; width:18px; height:18px; display:flex; align-items:center; justify-content:center; font-size:0.7rem; cursor:pointer; opacity:0; transition:all 0.2s; box-shadow:0 2px 4px rgba(0,0,0,0.2);"></i>
+                         </div>`;
+            });
+            grid.innerHTML = html;
+
+            grid.querySelectorAll('div[style*="position:relative"]').forEach(div => {
+                div.onmouseenter = () => div.querySelector('.delete-bookmark-btn').style.opacity = '1';
+                div.onmouseleave = () => div.querySelector('.delete-bookmark-btn').style.opacity = '0';
+            });
+
+            grid.querySelectorAll('.delete-bookmark-btn').forEach(btn => {
+                btn.onclick = (e) => {
+                    e.preventDefault();
+                    customBookmarks.splice(e.target.getAttribute('data-idx'), 1);
+                    localStorage.setItem('hub_customBookmarks', JSON.stringify(customBookmarks));
+                    renderBookmarks();
+                    showToast(t.bookmarkRemoved);
+                };
+            });
         }
 
-        function toggleBg() {
-            bgEffect.classList.toggle('active');
-            localStorage.setItem('hub_bg', bgEffect.classList.contains('active'));
-        }
+        function toggleTheme() { const newTheme = document.body.getAttribute('data-theme') === 'light' ? 'dark' : 'light'; document.body.setAttribute('data-theme', newTheme); localStorage.setItem('hub_theme', newTheme); updateThemeIcon(newTheme); }
+        function updateThemeIcon(theme) { themeToggle.innerHTML = theme === 'light' ? '<i class="fas fa-moon"></i>' : '<i class="fas fa-sun"></i>'; }
+        function toggleBg() { bgEffect.classList.toggle('active'); localStorage.setItem('hub_bg', bgEffect.classList.contains('active')); }
+        function showToast(msg) { toastEl.innerText = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2500); }
 
-        function showToast(msg) {
-            toastEl.innerText = msg;
-            toastEl.classList.add('show');
-            setTimeout(() => toastEl.classList.remove('show'), 2500);
-        }
-
-        // --- CUSTOM DORKS ---
-        function deleteCustomDork(index) {
-            const removed = customDorks.splice(index, 1);
-            if(selectedDork === removed[0]) selectedDork = null;
-            localStorage.setItem('hub_customDorks', JSON.stringify(customDorks));
-            renderDorks();
-            showToast(t.dorkRemoved);
-        }
-
-        // --- EVENTS ---
         function bindEvents() {
-            input.addEventListener('keydown', (e) => {
-                if (e.key === 'Enter') executeSearch();
-            });
+            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') executeSearch(); });
             searchBtn.addEventListener('click', executeSearch);
-            
-            engineSelector.addEventListener('change', (e) => {
-                if(currentMode === 'web') localStorage.setItem('hub_engine', e.target.value);
-                input.focus();
-            });
+            engineSelector.addEventListener('change', (e) => { if(currentMode === 'web') localStorage.setItem('hub_engine', e.target.value); input.focus(); });
+            modeTabs.forEach(tab => { if(tab.getAttribute('data-mode') !== 'more') { tab.addEventListener('click', () => setMode(tab.getAttribute('data-mode'))); } });
+            themeToggle.addEventListener('click', toggleTheme); bgToggle.addEventListener('click', toggleBg);
 
-            modeTabs.forEach(tab => {
-                tab.addEventListener('click', () => setMode(tab.getAttribute('data-mode')));
-            });
+            document.getElementById('add-dork-btn').onclick = () => { document.getElementById('dork-modal').classList.add('active'); document.getElementById('dork-domain-input').focus(); };
+            document.getElementById('close-modal-btn').onclick = () => { document.getElementById('dork-modal').classList.remove('active'); document.getElementById('dork-domain-input').value = ''; };
+            document.getElementById('save-dork-btn').onclick = () => { let domain = document.getElementById('dork-domain-input').value.trim(); if(!domain) return; domain = domain.replace(/^https?:\/\//, '').replace(/\/$/, ''); const format = `site:${domain} xyz`; if(!customDorks.includes(format) && !builtInDorks.includes(format)) { customDorks.push(format); localStorage.setItem('hub_customDorks', JSON.stringify(customDorks)); renderDorks(); showToast(t.dorkAdded); } else showToast(t.dorkExists); document.getElementById('dork-modal').classList.remove('active'); document.getElementById('dork-domain-input').value = ''; };
 
-            dropdownItems.forEach(item => {
-                item.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    setMode(item.getAttribute('data-mode'));
-                });
-            });
+            document.getElementById('close-site-modal-btn').onclick = () => { document.getElementById('site-modal').classList.remove('active'); document.getElementById('site-name-input').value = ''; document.getElementById('site-url-input').value = ''; };
+            document.getElementById('save-site-btn').onclick = () => { const name = document.getElementById('site-name-input').value.trim(); const url = document.getElementById('site-url-input').value.trim(); if(!name || !url) return; const id = 'custom_' + Date.now(); customSites[id] = { name: name, url: url }; siteUrls[id] = url; siteLogos[id] = { main: '<i class="fas fa-bookmark" style="color:var(--accent2)"></i> ' + name, sub: "Özel Arama" }; localStorage.setItem('hub_customSites', JSON.stringify(customSites)); renderDropdown(); document.getElementById('site-modal').classList.remove('active'); document.getElementById('site-name-input').value = ''; document.getElementById('site-url-input').value = ''; showToast(t.siteAdded); };
 
-            themeToggle.addEventListener('click', toggleTheme);
-            bgToggle.addEventListener('click', toggleBg);
-
-            // Modal Logic
-            const modal = document.getElementById('dork-modal');
-            const domainInput = document.getElementById('dork-domain-input');
-            
-            document.getElementById('add-dork-btn').onclick = () => {
-                modal.classList.add('active');
-                domainInput.focus();
-            };
-            
-            document.getElementById('close-modal-btn').onclick = () => {
-                modal.classList.remove('active');
-                domainInput.value = '';
+            // Bookmark Eventleri
+            document.getElementById('add-bookmark-btn').onclick = () => { document.getElementById('bookmark-modal').classList.add('active'); document.getElementById('bookmark-name-input').focus(); };
+            document.getElementById('close-bookmark-modal-btn').onclick = () => { document.getElementById('bookmark-modal').classList.remove('active'); document.getElementById('bookmark-name-input').value = ''; document.getElementById('bookmark-url-input').value = ''; };
+            document.getElementById('save-bookmark-btn').onclick = () => {
+                const name = document.getElementById('bookmark-name-input').value.trim();
+                let url = document.getElementById('bookmark-url-input').value.trim();
+                if(!name || !url) return;
+                if(!url.startsWith('http://') && !url.startsWith('https://')) url = 'https://' + url;
+                customBookmarks.push({name, url});
+                localStorage.setItem('hub_customBookmarks', JSON.stringify(customBookmarks));
+                renderBookmarks();
+                document.getElementById('bookmark-modal').classList.remove('active');
+                document.getElementById('bookmark-name-input').value = '';
+                document.getElementById('bookmark-url-input').value = '';
+                showToast(t.bookmarkAdded);
             };
 
-            document.getElementById('save-dork-btn').onclick = () => {
-                let domain = domainInput.value.trim();
-                if(!domain) return;
-                domain = domain.replace(/^https?:\/\//, '').replace(/\/$/, ''); // clean
-                const format = `site:${domain} xyz`;
-                if(!customDorks.includes(format) && !builtInDorks.includes(format)) {
-                    customDorks.push(format);
-                    localStorage.setItem('hub_customDorks', JSON.stringify(customDorks));
-                    renderDorks();
-                    showToast(t.dorkAdded);
-                } else {
-                    showToast(t.dorkExists);
-                }
-                modal.classList.remove('active');
-                domainInput.value = '';
+            // Arkaplan Editörü Eventleri
+            document.getElementById('bg-settings-btn').onclick = () => { renderBgEditor(); document.getElementById('bg-settings-modal').classList.add('active'); };
+            document.getElementById('close-bg-settings-btn').onclick = () => { document.getElementById('bg-settings-modal').classList.remove('active'); };
+            document.getElementById('add-bg-shape-btn').onclick = () => { 
+                bgShapes.push({ id: 's'+Date.now(), color: '#'+Math.floor(Math.random()*16777215).toString(16), size: 250, blur: 50, symbol: '', top: Math.floor(Math.random()*80), left: Math.floor(Math.random()*80), delay: -Math.floor(Math.random()*10) }); 
+                saveBgShapes(); renderBgEditor(); 
             };
         }
 
-        // --- START ---
         init();
     </script>
 </body>
