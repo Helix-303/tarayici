@@ -134,6 +134,34 @@
         #main-input { flex: 1; background: transparent; border: none; color: var(--text); font-size: 1.2rem; outline: none; padding: 10px 0; width: 100%; }
         #main-input::placeholder { color: var(--primary); opacity: 0.6; }
 
+        /* Autocomplete Suggestions Box */
+        #suggestions-box {
+            display: none;
+            flex-direction: column;
+            border-top: 1px solid var(--border);
+            padding: 5px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+        .suggestion-item {
+            padding: 10px 15px;
+            border-radius: 14px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        .suggestion-item:hover, .suggestion-item.selected {
+            background: var(--hover);
+        }
+        .suggestion-item i {
+            color: var(--primary);
+            opacity: 0.6;
+            font-size: 0.9rem;
+        }
+
         .dork-section { display: none; width: 100%; max-width: 800px; margin-top: 30px; padding: 0 20px; }
         .dork-section.active { display: block; animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
         .dork-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
@@ -225,6 +253,8 @@
                 <input type="text" id="main-input" placeholder="Arama yap veya URL gir..." autocomplete="off" spellcheck="false">
                 <button class="icon-btn" style="box-shadow:none; border:none;" id="search-btn"><i class="fas fa-arrow-right"></i></button>
             </div>
+
+            <div id="suggestions-box"></div>
         </div>
     </div>
 
@@ -326,7 +356,10 @@
         let customSites = JSON.parse(localStorage.getItem('hub_customSites')) || {};
         let customBookmarks = JSON.parse(localStorage.getItem('hub_customBookmarks')) || [];
 
-        const input = document.getElementById('main-input'); const searchBtn = document.getElementById('search-btn'); const engineSelector = document.getElementById('engine-selector'); const modeTabs = document.querySelectorAll('.mode-tab'); const dorkSection = document.getElementById('dork-section'); const themeToggle = document.getElementById('theme-toggle'); const bgToggle = document.getElementById('bg-toggle'); const bgEffect = document.getElementById('bg-effect'); const toastEl = document.getElementById('toast'); const logoMain = document.getElementById('logo-main'); const logoSub = document.getElementById('logo-sub'); const dropdownMenu = document.getElementById('more-dropdown');
+        let activeSuggestionIndex = -1;
+        let suggestTimeout;
+
+        const input = document.getElementById('main-input'); const searchBtn = document.getElementById('search-btn'); const engineSelector = document.getElementById('engine-selector'); const modeTabs = document.querySelectorAll('.mode-tab'); const dorkSection = document.getElementById('dork-section'); const themeToggle = document.getElementById('theme-toggle'); const bgToggle = document.getElementById('bg-toggle'); const bgEffect = document.getElementById('bg-effect'); const toastEl = document.getElementById('toast'); const logoMain = document.getElementById('logo-main'); const logoSub = document.getElementById('logo-sub'); const dropdownMenu = document.getElementById('more-dropdown'); const suggestionsBox = document.getElementById('suggestions-box');
 
         function init() {
             document.getElementById('lbl-web').innerText = t.web; document.getElementById('lbl-dorks').innerText = t.dorks; document.getElementById('lbl-more').innerText = t.more; document.getElementById('lbl-select-dork').innerText = t.selectDork; document.getElementById('lbl-custom').innerText = t.custom; document.getElementById('lbl-modal-title').innerText = t.modalTitle; document.getElementById('lbl-modal-prompt').innerText = t.modalPrompt; document.getElementById('close-modal-btn').innerText = t.cancel; document.getElementById('save-dork-btn').innerText = t.save;
@@ -387,6 +420,7 @@
 
         function executeSearch() {
             let query = input.value.trim(); if (!query) return;
+            suggestionsBox.style.display = 'none';
             if (siteUrls[currentMode]) { window.open(siteUrls[currentMode] + encodeURIComponent(query), '_blank'); return; }
             if (isUrl(query)) { if (!query.startsWith('http://') && !query.startsWith('https://')) query = 'https://' + query; window.open(query, '_blank'); return; }
             if (currentMode === 'dork' && selectedDork) { query = selectedDork.replace('xyz', query); }
@@ -397,6 +431,8 @@
 
         function setMode(mode) {
             if(mode === 'more') return; currentMode = mode;
+            suggestionsBox.style.display = 'none';
+            suggestionsBox.innerHTML = '';
             modeTabs.forEach(t => t.classList.remove('active'));
             if(siteUrls[mode] && mode !== 'yt') { document.getElementById('more-tab').classList.add('active'); } else { document.querySelector(`.mode-tab[data-mode="${mode}"]`).classList.add('active'); }
             if (mode === 'dork') { dorkSection.classList.add('active'); engineSelector.style.display = 'block'; engineSelector.innerHTML = '<option value="google">Google</option>'; engineSelector.disabled = true; input.placeholder = t.dorkPlaceholder; animateLogoChange("HsH", "Helix Search Hub"); } else if (siteUrls[mode]) { dorkSection.classList.remove('active'); engineSelector.style.display = 'none'; input.placeholder = t.searchSitePlaceholder + (siteLogos[mode].main.replace(/<[^>]*>?/gm, '').trim()) + "..."; animateLogoChange(siteLogos[mode].main, siteLogos[mode].sub); } else { dorkSection.classList.remove('active'); engineSelector.style.display = 'block'; engineSelector.innerHTML = allEnginesHTML; engineSelector.disabled = false; engineSelector.value = localStorage.getItem('hub_engine') || 'google'; input.placeholder = t.searchPlaceholder; animateLogoChange("HsH", "Helix Search Hub"); }
@@ -457,8 +493,98 @@
         function toggleBg() { bgEffect.classList.toggle('active'); localStorage.setItem('hub_bg', bgEffect.classList.contains('active')); }
         function showToast(msg) { toastEl.innerText = msg; toastEl.classList.add('show'); setTimeout(() => toastEl.classList.remove('show'), 2500); }
 
+        // Autocomplete Logic
+        window.helix_autocomplete_callback = function(data) {
+            if (!data || !data[1] || data[1].length === 0 || input.value.trim() === '') {
+                suggestionsBox.style.display = 'none';
+                return;
+            }
+            suggestionsBox.innerHTML = '';
+            activeSuggestionIndex = -1;
+            suggestionsBox.style.display = 'flex';
+
+            data[1].forEach((item) => {
+                const div = document.createElement('div');
+                div.className = 'suggestion-item';
+                div.innerHTML = `<i class="fas fa-search"></i><span>${item}</span>`;
+                div.onclick = () => {
+                    input.value = item;
+                    suggestionsBox.style.display = 'none';
+                    executeSearch();
+                };
+                suggestionsBox.appendChild(div);
+            });
+        };
+
+        function fetchAutocomplete(query) {
+            clearTimeout(suggestTimeout);
+            if (!query || currentMode !== 'web') {
+                suggestionsBox.style.display = 'none';
+                suggestionsBox.innerHTML = '';
+                return;
+            }
+
+            suggestTimeout = setTimeout(() => {
+                const oldScript = document.getElementById('jsonp-autocomplete');
+                if (oldScript) oldScript.remove();
+
+                const script = document.createElement('script');
+                script.id = 'jsonp-autocomplete';
+                script.src = `https://suggestqueries.google.com/complete/search?client=chrome&q=${encodeURIComponent(query)}&callback=window.helix_autocomplete_callback`;
+                document.body.appendChild(script);
+            }, 150);
+        }
+
         function bindEvents() {
-            input.addEventListener('keydown', (e) => { if (e.key === 'Enter') executeSearch(); });
+            input.addEventListener('input', (e) => {
+                fetchAutocomplete(e.target.value.trim());
+            });
+
+            input.addEventListener('keydown', (e) => {
+                const items = suggestionsBox.querySelectorAll('.suggestion-item');
+                if (suggestionsBox.style.display === 'flex' && items.length > 0) {
+                    if (e.key === 'ArrowDown') {
+                        e.preventDefault();
+                        activeSuggestionIndex = (activeSuggestionIndex + 1) % items.length;
+                        updateActiveSuggestion(items);
+                    } else if (e.key === 'ArrowUp') {
+                        e.preventDefault();
+                        activeSuggestionIndex = (activeSuggestionIndex - 1 + items.length) % items.length;
+                        updateActiveSuggestion(items);
+                    } else if (e.key === 'Enter') {
+                        if (activeSuggestionIndex > -1) {
+                            e.preventDefault();
+                            input.value = items[activeSuggestionIndex].querySelector('span').innerText;
+                            suggestionsBox.style.display = 'none';
+                            executeSearch();
+                        } else {
+                            executeSearch();
+                        }
+                    } else if (e.key === 'Escape') {
+                        suggestionsBox.style.display = 'none';
+                    }
+                } else {
+                    if (e.key === 'Enter') executeSearch();
+                }
+            });
+
+            function updateActiveSuggestion(items) {
+                items.forEach((item, idx) => {
+                    if (idx === activeSuggestionIndex) {
+                        item.classList.add('selected');
+                        input.value = item.querySelector('span').innerText;
+                    } else {
+                        item.classList.remove('selected');
+                    }
+                });
+            }
+
+            document.addEventListener('click', (e) => {
+                if (!document.querySelector('.search-wrapper').contains(e.target)) {
+                    suggestionsBox.style.display = 'none';
+                }
+            });
+
             searchBtn.addEventListener('click', executeSearch);
             engineSelector.addEventListener('change', (e) => { if(currentMode === 'web') localStorage.setItem('hub_engine', e.target.value); input.focus(); });
             modeTabs.forEach(tab => { if(tab.getAttribute('data-mode') !== 'more') { tab.addEventListener('click', () => setMode(tab.getAttribute('data-mode'))); } });
@@ -471,7 +597,7 @@
             document.getElementById('close-site-modal-btn').onclick = () => { document.getElementById('site-modal').classList.remove('active'); document.getElementById('site-name-input').value = ''; document.getElementById('site-url-input').value = ''; };
             document.getElementById('save-site-btn').onclick = () => { const name = document.getElementById('site-name-input').value.trim(); const url = document.getElementById('site-url-input').value.trim(); if(!name || !url) return; const id = 'custom_' + Date.now(); customSites[id] = { name: name, url: url }; siteUrls[id] = url; siteLogos[id] = { main: '<i class="fas fa-bookmark" style="color:var(--accent2)"></i> ' + name, sub: "Özel Arama" }; localStorage.setItem('hub_customSites', JSON.stringify(customSites)); renderDropdown(); document.getElementById('site-modal').classList.remove('active'); document.getElementById('site-name-input').value = ''; document.getElementById('site-url-input').value = ''; showToast(t.siteAdded); };
 
-            // Bookmark Eventleri
+            // Bookmark Events
             document.getElementById('add-bookmark-btn').onclick = () => { document.getElementById('bookmark-modal').classList.add('active'); document.getElementById('bookmark-name-input').focus(); };
             document.getElementById('close-bookmark-modal-btn').onclick = () => { document.getElementById('bookmark-modal').classList.remove('active'); document.getElementById('bookmark-name-input').value = ''; document.getElementById('bookmark-url-input').value = ''; };
             document.getElementById('save-bookmark-btn').onclick = () => {
@@ -488,7 +614,7 @@
                 showToast(t.bookmarkAdded);
             };
 
-            // Arkaplan Editörü Eventleri
+            // Background Editor Events
             document.getElementById('bg-settings-btn').onclick = () => { renderBgEditor(); document.getElementById('bg-settings-modal').classList.add('active'); };
             document.getElementById('close-bg-settings-btn').onclick = () => { document.getElementById('bg-settings-modal').classList.remove('active'); };
             document.getElementById('add-bg-shape-btn').onclick = () => { 
